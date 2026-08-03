@@ -72,56 +72,87 @@ toggle.addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
-// ---------- starfield canvas ----------
+// ---------- constellation network background ----------
 const canvas = document.getElementById("starfield");
 const ctx = canvas.getContext("2d");
-let stars = [];
-let W, H;
+const dpr = Math.min(devicePixelRatio || 1, 2);
+let W, H, nodes = [];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function resize() {
-  W = canvas.width = window.innerWidth * devicePixelRatio;
-  H = canvas.height = window.innerHeight * devicePixelRatio;
+  W = canvas.width = window.innerWidth * dpr;
+  H = canvas.height = window.innerHeight * dpr;
   canvas.style.width = window.innerWidth + "px";
   canvas.style.height = window.innerHeight + "px";
-  const count = Math.min(140, Math.floor((window.innerWidth * window.innerHeight) / 12000));
-  stars = Array.from({ length: count }, () => ({
+  const count = Math.min(130, Math.floor((window.innerWidth * window.innerHeight) / 13000));
+  nodes = Array.from({ length: count }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
-    z: Math.random() * 0.8 + 0.2,
-    r: Math.random() * 1.6 + 0.3,
+    vx: (Math.random() - 0.5) * 0.45 * dpr,
+    vy: (Math.random() - 0.5) * 0.45 * dpr,
+    r: (Math.random() * 1.5 + 0.9) * dpr,
   }));
 }
 window.addEventListener("resize", resize);
 resize();
 
-const mouse = { x: 0, y: 0 };
-window.addEventListener("pointermove", (e) => {
-  mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
-  mouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
-});
+const mouse = { x: -9999, y: -9999 };
+window.addEventListener("pointermove", (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; });
+window.addEventListener("pointerleave", () => { mouse.x = -9999; mouse.y = -9999; });
 
-function starColor() {
+function netColor() {
   const cs = getComputedStyle(root);
   return {
     rgb: (cs.getPropertyValue("--star") || "79, 70, 229").trim(),
-    max: parseFloat(cs.getPropertyValue("--star-max")) || 0.4,
+    accent: (cs.getPropertyValue("--c2") || "#0ea5e9").trim(),
   };
 }
 function draw() {
   ctx.clearRect(0, 0, W, H);
-  const { rgb, max } = starColor();
-  for (const s of stars) {
-    const px = s.x + mouse.x * s.z * 26 * devicePixelRatio;
-    const py = s.y + mouse.y * s.z * 26 * devicePixelRatio;
-    ctx.beginPath();
-    ctx.arc(px, py, s.r * s.z, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${rgb}, ${0.1 + s.z * max})`;
-    ctx.fill();
-    if (!reduceMotion) {
-      s.y += s.z * 0.12;
-      if (s.y > H) s.y = 0;
+  const { rgb, accent } = netColor();
+  const linkD = 185 * dpr;
+  const mouseD = 240 * dpr;
+  if (!reduceMotion) {
+    for (const p of nodes) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
     }
+  }
+  // links between nodes (prominent)
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < linkD) {
+        const t = 1 - d / linkD;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(${rgb}, ${0.5 * t})`;
+        ctx.lineWidth = (0.9 + t * 1.2) * dpr;
+        ctx.stroke();
+      }
+    }
+    // accent links to the cursor
+    const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+    if (dm < mouseD) {
+      const t = 1 - dm / mouseD;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(mouse.x, mouse.y);
+      ctx.strokeStyle = accent + Math.round(0.65 * t * 255).toString(16).padStart(2, "0");
+      ctx.lineWidth = 1.4 * dpr;
+      ctx.stroke();
+    }
+  }
+  // nodes on top
+  for (const p of nodes) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${rgb}, 0.6)`;
+    ctx.fill();
   }
   requestAnimationFrame(draw);
 }
@@ -186,8 +217,8 @@ draw();
       dy = ty - py;
     const dist = Math.hypot(dx, dy);
     // chase, but keep a small gap so it follows rather than covers the cursor
-    if (dist > 42) {
-      const step = Math.min(dist * 0.14, 14);
+    if (dist > 38) {
+      const step = Math.min(dist * 0.24, 26);
       px += (dx / dist) * step;
       py += (dy / dist) * step;
       lastMove = now;
@@ -201,4 +232,47 @@ draw();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
+
+// ---------- typewriter tagline ----------
+(function () {
+  const el = document.querySelector(".tagline");
+  if (!el || reduceMotion) return; // keep the static text if reduced motion
+
+  // [text, isEmphasis, colorClass]
+  const segs = [
+    ["Building models that ", 0, ""],
+    ["see", 1, "kw-see"],
+    [", ", 0, ""],
+    ["reason", 1, "kw-reason"],
+    [", and ", 0, ""],
+    ["act", 1, "kw-act"],
+    [" — toward unified multimodal intelligence.", 0, ""],
+  ];
+  const chars = [];
+  segs.forEach(([t, em, cls]) => { for (const c of t) chars.push([c, em, cls]); });
+
+  el.classList.add("visible");
+  el.innerHTML = "";
+  const caret = document.createElement("span");
+  caret.className = "type-caret";
+  el.appendChild(caret);
+
+  let i = 0, cur = null, curKey = null;
+  function tick() {
+    if (i >= chars.length) { caret.classList.add("done"); return; }
+    const [c, em, cls] = chars[i++];
+    const key = em ? "em:" + cls : "plain";
+    if (key !== curKey) {
+      cur = document.createElement(em ? "em" : "span");
+      if (em && cls) cur.className = cls;
+      el.insertBefore(cur, caret);
+      curKey = key;
+    }
+    cur.textContent += c;
+    // linger a beat on punctuation for a natural cadence
+    const delay = c === "," || c === "—" ? 300 : c === " " ? 55 : 42;
+    setTimeout(() => requestAnimationFrame(tick), delay);
+  }
+  setTimeout(tick, 650);
 })();
