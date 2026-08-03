@@ -1,0 +1,257 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yifei Shao — AI researcher working on multimodal reasoning, unified models, embodied AI and world models." />
+<title>Yifei Shao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" type="image/jpeg" href="assets/avatar.jpg" />
+
+<!-- animated background layers -->
+<canvas id="starfield"></canvas>
+<div class="aurora"></div>
+<div class="grid-overlay"></div>
+
+<!-- progress bar -->
+<div id="scroll-progress"></div>
+
+<!-- nav -->
+<nav id="nav">
+  <a href="#top" class="brand">YS<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button id="theme-toggle" aria-label="Toggle theme">◑</button>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="hero-inner">
+      <div class="avatar reveal">
+        <img src="assets/avatar.jpg" alt="Yifei Shao" />
+      </div>
+      <p class="eyebrow reveal">AI · Machine Learning · Reasoning</p>
+      <h1 class="reveal">
+        <span class="line">Yifei</span>
+        <span class="line gradient-text">Shao<span class="cursor">_</span></span>
+      </h1>
+      <p class="tagline reveal">
+        Building models that <em>see</em>, <em>reason</em>, and <em>act</em> —
+        toward unified multimodal intelligence.
+      </p>
+      <div class="hero-meta reveal">
+        <span class="chip">Research Scientist @ Aether AI</span>
+        <span class="chip">M.S. CSE @ UC San Diego</span>
+      </div>
+      <div class="hero-cta reveal">
+        <a class="btn primary" href="#publications">View Publications</a>
+        <a class="btn ghost" href="https://scholar.google.com/citations?user=od6eIXYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>scroll</div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats reveal">
+    <div class="stat"><span class="num" data-target="4">0</span><span class="label">Publications</span></div>
+    <div class="stat"><span class="num" data-target="33">0</span><span class="label">Citations</span></div>
+    <div class="stat"><span class="num" data-target="2">0</span><span class="label">h-index</span></div>
+    <div class="stat"><span class="num" data-target="2">0</span><span class="label">i10-index</span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="section-head reveal">
+      <span class="section-idx">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm an AI researcher focused on <strong>unified & multimodal models</strong>,
+          <strong>large language / vision-language models</strong>, and
+          <strong>reasoning &amp; planning</strong>. My work asks how a single model can
+          perceive across modalities, reason over long chains of thought, and plan actions
+          in the world.
+        </p>
+        <p>
+          I received my B.S. from the University of Electronic Science and Technology of China
+          (UESTC) and my M.S. in Computer Science &amp; Engineering from UC San Diego, where I
+          worked with <strong>Zhiting Hu</strong> and <strong>Biwei Huang</strong>. I'm
+          currently a <strong>Research Scientist</strong> at
+          <a href="https://aetherlabs.ai/" target="_blank" rel="noopener">Aether AI</a>.
+        </p>
+        <p class="open-note">
+          <span class="pulse-dot"></span> Open to research collaboration, idea exchange, and paper discussions.
+        </p>
+      </div>
+      <div class="about-side reveal">
+        <h3>Toolbox</h3>
+        <ul class="tags">
+          <li>PyTorch</li><li>HuggingFace</li><li>vLLM</li>
+          <li>Diffusion Models</li><li>Reinforcement Learning</li><li>ML Systems</li>
+        </ul>
+        <h3>Focus</h3>
+        <ul class="tags alt">
+          <li>Multimodal Reasoning</li><li>Unified Models</li>
+          <li>Embodied AI</li><li>World Models</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" class="section">
+    <div class="section-head reveal">
+      <span class="section-idx">02</span>
+      <h2>Research Directions</h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-glow"></div>
+        <span class="card-emoji">🧩</span>
+        <h3>Unified &amp; Multimodal Models</h3>
+        <p>One backbone that jointly understands and generates across vision and language, closing the gap between perception and generation.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-glow"></div>
+        <span class="card-emoji">🧠</span>
+        <h3>Reasoning &amp; Planning</h3>
+        <p>Eliciting long chain-of-thought and latent reasoning so models can plan, self-correct, and think before they act.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-glow"></div>
+        <span class="card-emoji">🌍</span>
+        <h3>World Models &amp; Embodied AI</h3>
+        <p>Learning predictive models of the world that let agents imagine, simulate, and act with foresight.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-glow"></div>
+        <span class="card-emoji">⚙️</span>
+        <h3>Efficient ML Systems</h3>
+        <p>Making large models practical — activation control, memory, and inference systems that scale.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="section">
+    <div class="section-head reveal">
+      <span class="section-idx">03</span>
+      <h2>Selected Publications</h2>
+    </div>
+    <ol class="pub-list">
+      <li class="pub reveal">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <a class="pub-fig" href="https://arxiv.org/abs/2602.00574" target="_blank" rel="noopener">
+            <img src="assets/modal-mixed.png" alt="Modal-Mixed CoT framework figure" loading="lazy" />
+          </a>
+          <span class="venue arxiv">arXiv 2026</span>
+          <h3><a href="https://arxiv.org/abs/2602.00574" target="_blank" rel="noopener">Learning Modal-Mixed Chain-of-Thought Reasoning with Latent Embeddings</a></h3>
+          <p class="authors"><strong>Y. Shao</strong>, K. Zhou, Z. Xu, M. A. Quamar, S. Hao, Z. Wang, Z. Hu, B. Huang</p>
+          <div class="pub-tags">
+            <span>First author</span><span>Multimodal</span><span>Reasoning</span>
+            <a class="arxiv-link" href="https://arxiv.org/abs/2602.00574" target="_blank" rel="noopener">arXiv:2602.00574 ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub reveal">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <a class="pub-fig" href="https://arxiv.org/abs/2505.12808" target="_blank" rel="noopener">
+            <img src="assets/decentralized-arena.png" alt="Decentralized Arena framework figure" loading="lazy" />
+          </a>
+          <span class="venue acl">ACL 2026</span>
+          <h3><a href="https://arxiv.org/abs/2505.12808" target="_blank" rel="noopener">Decentralized Arena: Towards Democratic and Scalable Automatic Evaluation of Language Models</a></h3>
+          <p class="authors">Y. Yin, K. Zhou, Z. Wang, X. Zhang, <strong>Y. Shao</strong>, S. Hao, Y. Gu, J. Liu, S. Singla, et al.</p>
+          <div class="pub-tags">
+            <span>Evaluation</span><span>LLM</span>
+            <a class="arxiv-link" href="https://arxiv.org/abs/2505.12808" target="_blank" rel="noopener">arXiv:2505.12808 ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub reveal">
+        <div class="pub-year">2025</div>
+        <div class="pub-body">
+          <a class="pub-fig" href="https://arxiv.org/abs/2505.17697" target="_blank" rel="noopener">
+            <img src="assets/activation-control.png" alt="Activation Control figure" loading="lazy" />
+          </a>
+          <span class="venue spotlight">NeurIPS 2025 · Spotlight</span>
+          <h3><a href="https://arxiv.org/abs/2505.17697" target="_blank" rel="noopener">Activation Control for Efficiently Eliciting Long Chain-of-Thought Ability of Language Models</a></h3>
+          <p class="authors">Z. Zhao, Q. Liu, K. Zhou, Z. Liu, <strong>Y. Shao</strong>, Z. Hu, B. Huang</p>
+          <div class="pub-tags">
+            <span>Reasoning</span><span>LLM</span><span>10 citations</span>
+            <a class="arxiv-link" href="https://arxiv.org/abs/2505.17697" target="_blank" rel="noopener">arXiv:2505.17697 ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub reveal">
+        <div class="pub-year">2025</div>
+        <div class="pub-body">
+          <a class="pub-fig" href="https://arxiv.org/abs/2505.17670" target="_blank" rel="noopener">
+            <img src="assets/continuous-memory.jpg" alt="Continuous Memory (CoMEM) framework figure" loading="lazy" />
+          </a>
+          <span class="venue neurips">NeurIPS 2025</span>
+          <h3><a href="https://arxiv.org/abs/2505.17670" target="_blank" rel="noopener">Towards General Continuous Memory for Vision-Language Models</a></h3>
+          <p class="authors">W. Wu, Z. Song, K. Zhou, <strong>Y. Shao</strong>, Z. Hu, B. Huang</p>
+          <div class="pub-tags">
+            <span>Multimodal</span><span>Memory</span><span>19 citations</span>
+            <a class="arxiv-link" href="https://arxiv.org/abs/2505.17670" target="_blank" rel="noopener">arXiv:2505.17670 ↗</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <a class="scholar-link reveal" href="https://scholar.google.com/citations?user=od6eIXYAAAAJ&hl=en" target="_blank" rel="noopener">
+      Full list on Google Scholar ↗
+    </a>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="section">
+    <div class="section-head reveal">
+      <span class="section-idx">04</span>
+      <h2>News</h2>
+    </div>
+    <ul class="timeline">
+      <li class="reveal"><span class="date">2026</span><p>Two papers accepted — <strong>Decentralized Arena</strong> at ACL 2026 &amp; new work on modal-mixed CoT reasoning.</p></li>
+      <li class="reveal"><span class="date">2025</span><p><strong>Two papers at NeurIPS 2025</strong>, including a <em>Spotlight</em> on activation control for long chain-of-thought.</p></li>
+      <li class="reveal"><span class="date">2025</span><p>Joined <a href="https://aetherlabs.ai/" target="_blank" rel="noopener"><strong>Aether AI</strong></a> as a Research Scientist, building the next generation of reasoning agents.</p></li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <div class="section-head reveal">
+      <span class="section-idx">05</span>
+      <h2>Get in touch</h2>
+    </div>
+    <p class="reveal contact-lead">Always happy to talk research, collaborations, or new ideas.</p>
+    <div class="contact-links reveal">
+      <a class="contact-btn" href="mailto:yifei@aetherlab-ai.com">
+        <span class="ic">✉</span> Email
+      </a>
+      <a class="contact-btn" href="https://scholar.google.com/citations?user=od6eIXYAAAAJ&hl=en" target="_blank" rel="noopener">
+        <span class="ic">🎓</span> Scholar
+      </a>
+      <a class="contact-btn" href="https://github.com/Frankshal/Frankshal" target="_blank" rel="noopener">
+        <span class="ic">⌥</span> GitHub
+      </a>
+      <a class="contact-btn" href="https://aetherlabs.ai/" target="_blank" rel="noopener">
+        <span class="ic">✦</span> Aether AI
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Yifei Shao · Designed &amp; built with ☕ + gradients</p>
+</footer>
+
+<script src="script.js"></script>
