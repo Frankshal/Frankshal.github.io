@@ -352,6 +352,16 @@ main { position: relative; z-index: 1; }
   color: transparent;
 }
 .stat .label { color: var(--muted); font-size: 0.85rem; }
+.stats-source {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.stats-source a { color: var(--c1); text-decoration: none; }
+.stats-source a:hover { text-decoration: underline; }
 
 /* ---------- about ---------- */
 .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
