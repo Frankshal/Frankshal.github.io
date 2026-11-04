@@ -44,3 +44,15 @@ python3 -m http.server 8000
 - **Text / publications / news:** edit `index.html`.
 - **Colors:** edit the `--c1 / --c2 / --c3` variables at the top of `styles.css`.
 - Light/dark toggle is in the top-right; the choice is remembered.
+
+## Visitor statistics
+
+The footer shows public **Total views** (PV) and **Visitors** (UV), provided by
+[Busuanzi](https://busuanzi.ibruce.info/). Tracking was added on November 4, 2026;
+earlier visits cannot be recovered. Refreshes count as additional views. Visitors
+are the service's estimate of unique visitors, not an exact count of people.
+
+The counters are loaded asynchronously from the shared service, so they persist
+across browsers and deployments without a backend or API key. Until the service
+responds, or when it is blocked or unavailable, the counters show `—` (the provider
+may also hide them on an error). The rest of the page works independently.
